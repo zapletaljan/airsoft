@@ -1,0 +1,44 @@
+{% extends "airsoft/zaklad.html" %}
+
+{% block title %}Airsoft Akce{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-black mb-4">Všechny akce</h1>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2">
+        {% for akce in vsechny_akce %}
+            <div class="col">
+                <div class="card h-100 bg-dark text-white border-secondary">
+                    <div class="card-body">
+                        <h5 class="card-title mb-1 text-info">{{ akce.nazev_akce }}</h5>
+                        <p class="small text-secondary mb-2">Nadcházející</p>
+                        
+                        <hr class="border-secondary">
+                        
+                        <div class="small mb-3">
+                            <div class="mb-1"><i class="bi bi-calendar-event me-2"></i>{{ akce.datum_cas|date:"d.m.Y H:i" }}</div>
+                            <div class="mb-1"><i class="bi bi-geo-alt me-2"></i>{{ akce.id_arena.lokace }}</div>
+                            <div class="mb-1"><i class="bi bi-building me-2"></i>{{ akce.id_arena.nazev_areny }}</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="badge {% if akce.pocet_prihlasenych >= akce.id_arena.kapacita %}bg-danger{% else %}bg-secondary{% endif %} w-100">
+                                Kapacita: {{ akce.pocet_prihlasenych }} / {{ akce.id_arena.kapacita }}
+                            </span>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-success btn-sm">Účastnit se</a>
+                            
+                            <a href="{% url 'pridat_do_oblibenych' akce.id %}" class="btn btn-warning btn-sm text-dark">
+                                <i class="bi bi-bookmark-plus me-1"></i>Uložit do oblíbených
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
